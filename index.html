@@ -66,7 +66,7 @@ var W=0,H=0,dpr=1;
 function resize(){dpr=window.devicePixelRatio||1;W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
 window.addEventListener('resize',resize);resize();
 
-var DIFF=[{n:'Dễ',m:.8},{n:'Trung bình',m:1.6},{n:'Khó',m:2.4}],di=1;
+var DIFF=[{n:'Dễ',m:.8,d:1.5},{n:'Trung bình',m:1.6,d:1.8},{n:'Khó',m:2.4,d:2.2}],di=1;
 var best=0;try{best=+localStorage.getItem('hld-best')||0}catch(e){}
 var stars=[];for(var i=0;i<40;i++)stars.push({x:Math.random(),y:Math.random()*.8,r:Math.random()*1.4+.3});
 var s;
@@ -148,7 +148,7 @@ function loop(ts){
   var dt=Math.min((ts-last)/1000||0,.05);last=ts;
   if(s.run&&!s.paused){
     s.t+=dt;s.spawn-=dt;s.fairy-=dt;
-    if(s.spawn<=0){spawn();s.spawn=Math.max(.8,1.5-s.t*.008)}
+    if(s.spawn<=0){spawn();s.spawn=Math.max(.8,1.5-s.t*.008)/DIFF[di].d}
     if(s.fairy<=0){spawnFairy();s.fairy=18+Math.random()*12}
     s.x+=(s.tx-s.x)*Math.min(1,dt*18);
     var by=H-52;
